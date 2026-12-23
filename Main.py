@@ -18,7 +18,7 @@ load_dotenv()
 HOST = "https://" + os.environ["DATABRICKS_HOST"].removeprefix("https://").rstrip("/")
 TOKEN = os.environ["DATABRICKS_TOKEN"]
 INDEX = os.getenv("VS_INDEX", "workspace.default.itsm_exp_index")
-LLM = os.getenv("LLM_ENDPOINT", "databricks-meta-llama-3-3-70b-instruct")
+LLM = os.getenv("LLM_ENDPOINT", "databricks-gemini-3-1-flash-lite")
 
 w = WorkspaceClient(host=HOST, token=TOKEN)
 llm = OpenAI(api_key=TOKEN, base_url=f"{HOST}/serving-endpoints", timeout=30)
