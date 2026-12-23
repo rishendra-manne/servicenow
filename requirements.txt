@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+python-dotenv
+databricks-sdk
+openai
+microsoft-teams-apps
