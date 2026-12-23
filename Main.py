@@ -18,10 +18,10 @@ load_dotenv()
 HOST = "https://" + os.environ["DATABRICKS_HOST"].removeprefix("https://").rstrip("/")
 TOKEN = os.environ["DATABRICKS_TOKEN"]
 INDEX = os.getenv("VS_INDEX", "workspace.default.itsm_exp_index")
-LLM = os.getenv("LLM_ENDPOINT", "databricks-gemini-3-1-flash-lite")
+#LLM = os.getenv("LLM_ENDPOINT", "databricks-gemini-3-1-flash-lite")
 
 w = WorkspaceClient(host=HOST, token=TOKEN)
-llm = OpenAI(api_key=TOKEN, base_url=f"{HOST}/serving-endpoints", timeout=30)
+#llm = OpenAI(api_key=TOKEN, base_url=f"{HOST}/serving-endpoints", timeout=30)
 
 FALLBACK = (
     "I couldn't find this in the knowledge base. "
@@ -66,20 +66,7 @@ def answer(question):
         f"[{r[0]}] {r[1]}\n{r[2]}" for r in rows
     )
 
-    response = llm.chat.completions.create(
-        model=LLM,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": f"Articles:\n{context}\n\nQuestion: {question}",
-            },
-        ],
-        temperature=0.1,
-        max_tokens=600,
-    )
-
-    return response.choices[0].message.content
+    return context
 
 
 # -----------------------------
