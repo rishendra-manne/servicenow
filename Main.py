@@ -38,7 +38,7 @@ If the articles don't answer the question, reply exactly: {FALLBACK}"""
 # VECTOR SEARCH
 # -----------------------------
 
-def search(question, top=3):
+def search(question, top=1):
 
     resp = w.vector_search_indexes.query_index(
         index_name=INDEX,
