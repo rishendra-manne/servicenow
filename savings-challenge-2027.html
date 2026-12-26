@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>₹10 a Day — 2027 Savings Challenge</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d2e;--panel2:#18263a;--text:#edf3fb;--muted:#91a2b8;--line:#26364c;--accent:#8ee3bd;--accent2:#b9f4d8;--warn:#f5c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17283d 0,#0b1220 55%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1100px,94%);margin:36px auto 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:26px}.brand{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800}.year{border:1px solid var(--line);border-radius:999px;padding:8px 13px;color:var(--muted);font-size:13px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.04em;margin:0 0 10px}.intro{color:var(--muted);margin:0 0 28px;line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}.stat,.calendar-card,.side-card{background:linear-gradient(145deg,#152338,#111b2b);border:1px solid var(--line);border-radius:18px}.stat{padding:18px}.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}.stat strong{font-size:clamp(20px,3vw,28px);letter-spacing:-.03em}.green{color:var(--accent)}
+.progress-card{padding:18px 20px;margin-bottom:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px}.progress-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:12px}.progress-head span:last-child{color:var(--muted)}.track{height:9px;background:#26364c;border-radius:99px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#65cda1,#b9f4d8);border-radius:99px;transition:width .25s}
+.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,.8fr);gap:18px}.calendar-card{padding:20px}.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.cal-head h2{font-size:20px;margin:0}.nav{display:flex;gap:8px}.nav button,.today-btn{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.nav button:hover,.today-btn:hover{border-color:var(--accent);color:var(--accent)}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.weekdays div{text-align:center;color:var(--muted);font-size:11px;padding:6px 0 10px}.day{min-height:83px;border:1px solid var(--line);background:#101a29;border-radius:12px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;cursor:pointer;color:var(--text);position:relative;transition:.15s}.day:hover{border-color:#6bbf9b;transform:translateY(-1px)}.day.empty{background:transparent;border-color:transparent;cursor:default}.day .num{font-size:12px;color:var(--muted)}.day .amt{font-size:clamp(10px,1.4vw,13px);font-weight:750}.day .check{font-size:11px;color:var(--accent)}.day.done{background:#143126;border-color:#2e795d}.day.done .num{color:#b4d7c7}.day.today{outline:2px solid var(--warn);outline-offset:1px}.day.future{opacity:.8}
+.side{display:flex;flex-direction:column;gap:14px}.side-card{padding:19px}.side-card h3{font-size:15px;margin:0 0 14px}.selected-date{color:var(--muted);font-size:13px;margin-bottom:5px}.selected-amount{font-size:34px;font-weight:800;letter-spacing:-.04em;margin:2px 0 14px}.detail{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;font-size:13px}.detail span:first-child{color:var(--muted)}.complete{width:100%;padding:13px;border:0;border-radius:12px;background:var(--accent);color:#092017;font-weight:800;font-size:14px;cursor:pointer;margin-top:12px}.complete:hover{background:var(--accent2)}.complete:disabled{opacity:.45;cursor:not-allowed}.hint{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 0 0}.milestones{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mile{background:#101a29;border:1px solid var(--line);border-radius:11px;padding:11px}.mile small{display:block;color:var(--muted);font-size:11px}.mile b{display:block;margin-top:5px;font-size:14px}
+.footer{text-align:center;color:#71839a;font-size:11px;margin-top:22px}.reset{background:none;border:0;color:#8294aa;text-decoration:underline;cursor:pointer;font-size:12px;margin-top:12px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.day{min-height:69px;padding:6px 2px}.calendar-card{padding:13px}.weekdays,.days{gap:4px}.stat{padding:14px}.wrap{margin-top:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">The savings project</div><div class="year">01 JAN — 31 DEC · 2027</div></div>
+  <h1>Small steps.<br><span class="green">A bigger future.</span></h1>
+  <p class="intro">Your 365-day savings challenge. Start at ₹10 and add another ₹10 every day. Tick off each day as you save.</p>
+  <section class="stats">
+    <div class="stat"><small>Saved so far</small><strong class="green" id="saved">₹0</strong></div>
+    <div class="stat"><small>Challenge completed</small><strong id="completed">0 / 365</strong></div>
+    <div class="stat"><small>Next amount</small><strong id="next">₹10</strong></div>
+    <div class="stat"><small>Target for 2027</small><strong>₹6,67,950</strong></div>
+  </section>
+  <section class="progress-card"><div class="progress-head"><b>Yearly progress</b><span id="progressText">0% complete</span></div><div class="track"><div class="fill" id="progress"></div></div></section>
+  <main class="layout">
+    <section class="calendar-card">
+      <div class="cal-head"><h2 id="monthTitle">January 2027</h2><div class="nav"><button id="prev" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div></div>
+      <div class="weekdays"><div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div></div>
+      <div class="days" id="days"></div>
+      <p class="hint">Select any date to see that day's deposit. Completed days are saved in this browser.</p>
+    </section>
+    <aside class="side">
+      <section class="side-card">
+        <h3>Daily deposit</h3>
+        <div class="selected-date" id="selectedDate">Friday, 1 January 2027</div>
+        <div class="selected-amount green" id="selectedAmount">₹10</div>
+        <div class="detail"><span>Challenge day</span><b id="dayNumber">Day 1 of 365</b></div>
+        <div class="detail"><span>Status</span><b id="status">Not completed</b></div>
+        <button class="complete" id="toggle">Mark as completed ✓</button>
+        <p class="hint" id="buttonHint">Mark this day once you've saved the amount.</p>
+      </section>
+      <section class="side-card">
+        <h3>Challenge checkpoints</h3>
+        <div class="milestones">
+          <div class="mile"><small>After 30 days</small><b>₹4,650</b></div>
+          <div class="mile"><small>After 90 days</small><b>₹40,950</b></div>
+          <div class="mile"><small>After 180 days</small><b>₹1,62,900</b></div>
+          <div class="mile"><small>After 365 days</small><b>₹6,67,950</b></div>
+        </div>
+        <p class="hint">These are the total amounts if every scheduled deposit is completed.</p>
+      </section>
+    </aside>
+  </main>
+  <div class="footer">Your progress stays on this device and browser. <button class="reset" id="reset">Reset all progress</button></div>
+</div>
+<script>
+const YEAR=2027, STORAGE_KEY='savingsChallenge2027Completed';
+let completed=new Set(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'));
+let selectedDay=1, shownMonth=0;
+const money=n=>'₹'+n.toLocaleString('en-IN');
+const amountFor=day=>day*10;
+const dateFor=day=>new Date(YEAR,0,day);
+const dayIndex=date=>Math.floor((date-new Date(YEAR,0,1))/86400000)+1;
+const fmtDate=date=>date.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify([...completed]));}
+function renderStats(){
+ const count=completed.size, total=[...completed].reduce((s,d)=>s+amountFor(Number(d)),0);
+ const nextDay=Array.from({length:365},(_,i)=>i+1).find(d=>!completed.has(d));
+ document.getElementById('saved').textContent=money(total);
+ document.getElementById('completed').textContent=count+' / 365';
+ document.getElementById('next').textContent=nextDay?money(amountFor(nextDay)):'Done!';
+ const pct=count/365*100;
+ document.getElementById('progress').style.width=pct+'%';
+ document.getElementById('progressText').textContent=pct.toFixed(1)+'% complete';
+}
+function renderCalendar(){
+ const first=new Date(YEAR,shownMonth,1), daysInMonth=new Date(YEAR,shownMonth+1,0).getDate();
+ document.getElementById('monthTitle').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ const grid=document.getElementById('days');grid.innerHTML='';
+ for(let i=0;i<first.getDay();i++){const blank=document.createElement('div');blank.className='day empty';grid.appendChild(blank);}
+ for(let d=1;d<=daysInMonth;d++){
+  const date=new Date(YEAR,shownMonth,d), n=dayIndex(date), done=completed.has(n);
+  const el=document.createElement('button');el.className='day'+(done?' done':'')+(n===selectedDay?' today':'');
+  el.innerHTML=`<span class="num">${d}</span><span class="amt">${money(amountFor(n))}</span><span class="check">${done?'✓ Saved':''}</span>`;
+  el.setAttribute('aria-label',`${fmtDate(date)}, ${money(amountFor(n))}${done?', completed':''}`);
+  el.addEventListener('click',()=>{selectedDay=n;renderCalendar();renderSelected();});
+  grid.appendChild(el);
+ }
+ document.getElementById('prev').disabled=shownMonth===0;
+ document.getElementById('nextMonth').disabled=shownMonth===11;
+}
+function renderSelected(){
+ const date=dateFor(selectedDay),done=completed.has(selectedDay);
+ document.getElementById('selectedDate').textContent=fmtDate(date);
+ document.getElementById('selectedAmount').textContent=money(amountFor(selectedDay));
+ document.getElementById('dayNumber').textContent=`Day ${selectedDay} of 365`;
+ document.getElementById('status').textContent=done?'Completed ✓':'Not completed';
+ const btn=document.getElementById('toggle');btn.textContent=done?'Undo completion ↶':'Mark as completed ✓';
+ document.getElementById('buttonHint').textContent=done?'This day is marked as saved. You can undo it if needed.':'Mark this day once you have saved the amount.';
+}
+function render(){renderStats();renderCalendar();renderSelected();}
+document.getElementById('prev').addEventListener('click',()=>{shownMonth=Math.max(0,shownMonth-1);renderCalendar();});
+document.getElementById('nextMonth').addEventListener('click',()=>{shownMonth=Math.min(11,shownMonth+1);renderCalendar();});
+document.getElementById('toggle').addEventListener('click',()=>{
+ if(completed.has(selectedDay))completed.delete(selectedDay);else completed.add(selectedDay);
+ save();render();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+ if(confirm('Reset all 2027 savings progress? This cannot be undone.')){completed.clear();save();render();}
+});
+render();
+</script>
+</body>
+</html>
